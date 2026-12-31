@@ -1,0 +1,270 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: white;
+  margin: 0;
+  color: #222;
+}
+
+header h1,
+h1,
+h2 {
+  text-align: center;
+}
+
+header h1 {
+  margin: 24px 16px 8px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  padding: 0 16px 12px;
+}
+
+.site-nav a {
+  color: #1775da;
+  text-decoration: none;
+}
+
+main {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto 40px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 12px;
+  margin-top: 50px;
+}
+
+.container a {
+  text-decoration: none;
+  color: #1775da;
+  background-color: #f2f2f2;
+  padding: 10px 20px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.container a:hover {
+  background-color: #68809a;
+  color: #fff;
+}
+
+h1 {
+  margin-top: 24px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 45px;
+}
+
+label {
+  margin-top: 9px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="date"] {
+  margin-top: 5px;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  width: min(250px, 100%);
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+button[type="submit"],
+input[type="submit"] {
+  margin-top: 10px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 3px;
+  background-color: #1775da;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+  background-color: #68809a;
+}
+
+h2 {
+  margin-top: 32px;
+}
+
+table {
+  margin: 0 auto;
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 640px;
+}
+
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.radio,
+.putting {
+  width: min(420px, 100%);
+}
+
+form:has(.radio) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+  justify-items: center;
+}
+
+.radio ul,
+.putting ul,
+form ul {
+  list-style: none;
+  padding: 0;
+}
+
+h2.handicap {
+  background-color: rgb(186, 193, 236);
+  width: min(200px, 100%);
+  margin: 24px auto 8px;
+  font-family: Impact, 'Arial Narrow Bold', sans-serif;
+  border-radius: 5px;
+  text-align: center;
+}
+
+p.Home,
+p.newHere,
+p.successful {
+  text-align: center;
+}
+
+.stats-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "form chart"
+    "mav chart";
+  gap: 24px;
+  align-items: start;
+}
+
+form.statsdate {
+  grid-area: form;
+  margin-top: 0;
+}
+
+.mav-block {
+  grid-area: mav;
+}
+
+div.radar {
+  grid-area: chart;
+  text-align: center;
+}
+
+div.radar img {
+  max-width: 100%;
+  height: auto;
+}
+
+img.mav {
+  display: block;
+  width: 195px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+p.mavPiece {
+  max-width: 320px;
+  margin: 12px auto;
+  text-align: center;
+}
+
+a.returnToStats {
+  display: block;
+  text-align: center;
+}
+
+p.references {
+  margin-top: 32px;
+  text-align: center;
+}
+
+small.small {
+  font-size: 11px;
+}
+
+div.roundHistory {
+  text-align: center;
+  margin: 24px auto;
+  background-color: rgb(186, 193, 236);
+  font-family: Impact, 'Arial Narrow Bold', sans-serif;
+  width: min(300px, 100%);
+  min-height: 180px;
+  border-radius: 20px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+form.dateDelete,
+form.Update {
+  margin-top: 24px;
+}
+
+@media (max-width: 800px) {
+  .container {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 24px;
+  }
+
+  .container a {
+    display: block;
+    text-align: center;
+  }
+
+  form:has(.radio),
+  .stats-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "form"
+      "mav"
+      "chart";
+  }
+
+  h1, h2 {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 375px) {
+  main {
+    width: calc(100% - 20px);
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"] {
+    width: 100%;
+  }
+}

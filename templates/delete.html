@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+  <h2>Delete Rounds</h2>
+  <form class="dateDelete" action="" method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ form.dateDelete.label() }}<br>
+    {{ form.dateDelete() }}
+    {% for error in form.dateDelete.errors %}
+        {{ error }}
+    {% endfor %}<br>
+    {{ form.delete_round() }}
+  </form>
+  {% if error %}
+    <p>{{ error }}</p>
+  {% endif %}
+  {% if message %}
+    <p class="successful">{{ message }}</p>
+  {% endif %}
+  
+<div class="roundHistory">
+    <h2>Round history:</h2>
+        <p>Round | Date | Score</p>
+        <ul >
+            {% for round in round_history %}
+                <li>{{ round.name }} | {{ round.date }} | {{ round.score }}</li>
+            {% endfor %}
+        </ul>
+</div>
+<p class="Home">
+  <a href="{{ url_for('index') }}">Back To Homepage </a>
+</p>
+{% endblock %}

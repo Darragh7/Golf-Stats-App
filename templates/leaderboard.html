@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+<H2>Leaderboard : </H2>
+<form action="" method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.name.label() }}
+        {{ form.name() }}
+        {% for error in form.name.errors %}
+        {{ error }}
+        {% endfor %}
+    </p>
+    {{ form.view_leaderboard() }}
+</form>
+
+{% if leaderboard %}
+<br>
+<div class="table-wrap">
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Date</th>
+        <th>Handicap</th>
+        <th>Score</th>
+    </tr>
+    {% for row in leaderboard %}
+    <tr>
+        <td>{{ row.name }}</td>
+        <td>{{ row.date }}</td>
+        <td>{{ row.handicap }}</td>
+        <td>{{ row.score }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% endif %}
+<p class="Home">
+    <a href="{{ url_for('index') }}">Back To Homepage </a>
+</p>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+    <H2>Enter a round : </H2>
+    <form action="" method="post" novalidate>
+        {{ form.hidden_tag() }}
+        <p>
+            {{ form.start_date.label() }}
+            {{ form.start_date() }}
+            {% for error in form.start_date.errors %}
+                {{ error }}
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.end_date.label() }}
+            {{ form.end_date() }}
+            {% for error in form.end_date.errors %}
+                {{ error }}
+            {% endfor %}
+        </p><br>
+        {{ form.see_rounds() }}
+    </form>
+    <p class="Home">
+        <a href="{{ url_for('index') }}">Back To Homepage </a>
+    </p>
+
+    {% if round_history %}
+        <h2>Round history:</h2>
+        <ul>
+            {% for round in round_history %}
+                <li>{{ round.course_name }} - {{ round.date }} - {{ round.score }} - {{ round.handicap }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        {% if error %}
+            <p>{{ error }}</p>
+        {% endif %}
+    {% endif %}
+
+{% endblock %}

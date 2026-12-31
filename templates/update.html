@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+  <h2>Update Rounds</h2>
+  <form class="Update" action="" method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ form.dateSelect.label() }}<br>
+    {{ form.dateSelect() }}
+    {% for error in form.dateSelect.errors %}
+        {{ error }}
+    {% endfor %}
+
+    {{ form.newScore.label() }}<br>
+    {{ form.newScore() }}
+    {% for error in form.newScore.errors %}
+        {{ error }}
+    {% endfor %}
+
+    {{ form.newPuttStat1.label() }}<br>
+    {{ form.newPuttStat1() }}
+    {% for error in form.newPuttStat1.errors %}
+        {{ error }}
+    {% endfor %}
+
+    {{ form.newPuttStat2.label() }}<br>
+    {{ form.newPuttStat2() }}
+    {% for error in form.newPuttStat2.errors %}
+        {{ error }}
+    {% endfor %}
+
+    {{ form.newPuttStat3.label() }}<br>
+    {{ form.newPuttStat3() }}
+    {% for error in form.newPuttStat3.errors %}
+        {{ error }}
+    {% endfor %}
+
+    {{ form.newPuttStat4.label() }}<br>
+    {{ form.newPuttStat4() }}
+    {% for error in form.newPuttStat4.errors %}
+        {{ error }}
+    {% endfor %}
+    <br>
+    {{ form.update_round() }}
+  </form>
+  {% if error %}
+    <p>{{ error }}</p>
+  {% endif %}
+  {% if message %}
+    <p class="successful">{{ message }}</p>
+  {% endif %}
+  
+<div class="roundHistory">
+    <h2>Round history:</h2>
+        <ul >
+            {% for round in round_history %}
+                <li>{{ round.name }} | {{ round.date }} | {{ round.score }}</li>
+            {% endfor %}
+        </ul>
+</div>
+<p class="Home">
+    <a href="{{ url_for('index') }}">Back To Homepage </a>
+</p>
+{% endblock %}

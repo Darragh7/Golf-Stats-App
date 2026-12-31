@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<h2>Putting Stats :</h2>
+
+<div class="stats-layout">
+<form action="" method="post" novalidate class="statsdate">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.start_date_one.label() }}
+        {{ form.start_date_one() }}
+        {% for error in form.start_date_one.errors %}
+            {{ error }}
+        {% endfor %}
+    </p>
+    <p>
+        {{ form.end_date_one.label() }}
+        {{ form.end_date_one() }}
+        {% for error in form.end_date_one.errors %}
+            {{ error }}
+        {% endfor %}
+    </p>
+    {{ form.see_stats() }}
+</form>
+<div class="mav-block">
+<p>
+    <img class="mav" src="{{ url_for('static', filename='Mav.png') }}" alt="Maverick McNealy">
+</p>
+<p class = "mavPiece">
+    Maverick McNealy is number one on the PGA Tour in putting this season. Compare yourself to Maverick, the world's best, using four key stats!
+</p>
+</div>
+<div class="radar">
+{% if plot_filename %}
+    <img src="{{ url_for('static', filename='plot.png') }}" alt="Stats Plot">
+{% else %}
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+{% endif %}
+</div>
+</div>
+<p class="Home">
+    <a href="{{ url_for('index') }}">Back To Homepage </a>
+</p>
+<p class="references">
+    <small class="small">Picture amended from : https://www.pgatour.com/player/46442/maverick-mcnealy/stats  ||  Tutorial on how to write spider/radar graphs : https://www.youtube.com/watch?v=JC3PKoIX0ZE || Libraries used : numppy and matplotlib
+    </small>
+</p>
+
+{% endblock %}

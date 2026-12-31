@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang='en'>
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <title>{{ title|default('Handicap Calculator') }}</title>
+        <link href="{{ url_for('static',filename='styles.css') }}" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <h1>
+                {{ title|default('Handicap Calculator') }}
+            </h1>
+            <nav class="site-nav">
+                <a href="{{ url_for('index') }}">Homepage</a>
+                {% if g.user %}
+                    <a href="{{ url_for('enterRound') }}">Enter A Round</a>
+                    <a href="{{ url_for('stats') }}">View Putting Stats</a>
+                    <a href="{{ url_for('roundHistory') }}">View Round History</a>
+                    <a href="{{ url_for('leaderboard') }}">View Leaderboards</a>
+                    <a href="{{ url_for('logout') }}">Log out</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('register') }}">Register</a>
+                {% endif %}
+            </nav>
+        </header>
+        <main>
+            {%  block main_content  %}{%  endblock  %}
+        </main>
+    </body>
+</html>

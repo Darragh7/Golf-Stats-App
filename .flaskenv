@@ -1,2 +1,3 @@
 FLASK_APP=app.py
-FLASK_DEBUG=True
+FLASK_DEBUG=0
+
