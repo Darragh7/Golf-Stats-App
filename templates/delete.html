@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+<section class="card">
+    <h2>Delete Rounds</h2>
+    {% if message %}
+        <p class="flash flash-success">{{ message }}</p>
+    {% endif %}
+    {% if error %}
+        <p class="flash flash-error">{{ error }}</p>
+    {% endif %}
+    <form class="dateDelete stack-form" action="" method="post">
+        {{ form.hidden_tag() }}
+        {% for error in form.csrf_token.errors %}
+            <p class="flash flash-error">{{ error }}</p>
+        {% endfor %}
+        <div class="field">
+            {{ form.dateDelete.label() }}
+            {{ form.dateDelete() }}
+            {% for error in form.dateDelete.errors %}
+                <p class="field-error">{{ error }}</p>
+            {% endfor %}
+        </div>
+        {{ form.delete_round(class="button button-danger") }}
+    </form>
+</section>
+
+<section class="card">
+    <h2>Round history:</h2>
+    <p class="muted">Round | Date | Score</p>
+    {% if round_history %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Round</th>
+                        <th>Date</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for round in round_history %}
+                    <tr>
+                        <td>{{ round.name }}</td>
+                        <td>{{ round.date }}</td>
+                        <td>{{ round.score }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty">No rounds entered during this period yet !</p>
+    {% endif %}
+</section>
+<p class="Home muted">
+    <a href="{{ url_for('index') }}">Back To Homepage </a>
+</p>
+{% endblock %}

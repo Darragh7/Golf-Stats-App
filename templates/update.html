@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+<section class="card">
+    <h2>Update Rounds</h2>
+    {% if message %}
+        <p class="flash flash-success">{{ message }}</p>
+    {% endif %}
+    {% if error %}
+        <p class="flash flash-error">{{ error }}</p>
+    {% endif %}
+    <form class="Update stack-form" action="" method="post">
+        {{ form.hidden_tag() }}
+        {% for error in form.csrf_token.errors %}
+            <p class="flash flash-error">{{ error }}</p>
+        {% endfor %}
+        <div class="form-grid">
+            <div class="field">
+                {{ form.dateSelect.label() }}
+                {{ form.dateSelect() }}
+                {% for error in form.dateSelect.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div class="field">
+                {{ form.newScore.label() }}
+                {{ form.newScore() }}
+                {% for error in form.newScore.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div class="field">
+                {{ form.newPuttStat1.label() }}
+                {{ form.newPuttStat1() }}
+                {% for error in form.newPuttStat1.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div class="field">
+                {{ form.newPuttStat2.label() }}
+                {{ form.newPuttStat2() }}
+                {% for error in form.newPuttStat2.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div class="field">
+                {{ form.newPuttStat3.label() }}
+                {{ form.newPuttStat3() }}
+                {% for error in form.newPuttStat3.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div class="field">
+                {{ form.newPuttStat4.label() }}
+                {{ form.newPuttStat4() }}
+                {% for error in form.newPuttStat4.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
+        {{ form.update_round(class="button") }}
+    </form>
+</section>
+
+<section class="card">
+    <h2>Round history:</h2>
+    {% if round_history %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Round</th>
+                        <th>Date</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for round in round_history %}
+                    <tr>
+                        <td>{{ round.name }}</td>
+                        <td>{{ round.date }}</td>
+                        <td>{{ round.score }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty">No rounds entered during this period yet !</p>
+    {% endif %}
+</section>
+<p class="Home muted">
+    <a href="{{ url_for('index') }}">Back To Homepage </a>
+</p>
+{% endblock %}

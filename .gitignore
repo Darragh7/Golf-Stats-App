@@ -13,9 +13,14 @@ env/
 *.db
 *.sqlite3
 
+# Inspiration exports and other local data dumps
+*.csv
+
 # Flask-Session filesystem store and generated chart
 flask_session/
 static/plot.png
+static/*.png
+!static/Mav.png
 
 # Editors / OS
 .vscode/
