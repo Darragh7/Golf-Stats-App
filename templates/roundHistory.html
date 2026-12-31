@@ -1,40 +1,64 @@
 {% extends "base.html" %}
 
 {% block main_content %}
-    <H2>Enter a round : </H2>
-    <form action="" method="post" novalidate>
+<section class="card">
+    <h2>Enter a round :</h2>
+    <form action="" method="post" class="stack-form">
         {{ form.hidden_tag() }}
-        <p>
-            {{ form.start_date.label() }}
-            {{ form.start_date() }}
-            {% for error in form.start_date.errors %}
-                {{ error }}
-            {% endfor %}
-        </p>
-        <p>
-            {{ form.end_date.label() }}
-            {{ form.end_date() }}
-            {% for error in form.end_date.errors %}
-                {{ error }}
-            {% endfor %}
-        </p><br>
-        {{ form.see_rounds() }}
+        {% for error in form.csrf_token.errors %}
+            <p class="flash flash-error">{{ error }}</p>
+        {% endfor %}
+        <div class="form-grid">
+            <div class="field">
+                {{ form.start_date.label() }}
+                {{ form.start_date() }}
+                {% for error in form.start_date.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div class="field">
+                {{ form.end_date.label() }}
+                {{ form.end_date() }}
+                {% for error in form.end_date.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        </div>
+        {{ form.see_rounds(class="button") }}
     </form>
-    <p class="Home">
-        <a href="{{ url_for('index') }}">Back To Homepage </a>
-    </p>
+</section>
 
-    {% if round_history %}
-        <h2>Round history:</h2>
-        <ul>
-            {% for round in round_history %}
-                <li>{{ round.course_name }} - {{ round.date }} - {{ round.score }} - {{ round.handicap }}</li>
-            {% endfor %}
-        </ul>
-    {% else %}
-        {% if error %}
-            <p>{{ error }}</p>
-        {% endif %}
-    {% endif %}
+{% if round_history %}
+<section class="card">
+    <h2>Round history:</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Date</th>
+                    <th>Score</th>
+                    <th>Differential</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for round in round_history %}
+                <tr>
+                    <td>{{ round.course_name }}</td>
+                    <td>{{ round.date }}</td>
+                    <td>{{ round.score }}</td>
+                    <td>{{ round.handicap }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% elif error %}
+    <p class="empty card">{{ error }}</p>
+{% endif %}
 
+<p class="Home muted">
+    <a href="{{ url_for('index') }}">Back To Homepage </a>
+</p>
 {% endblock %}

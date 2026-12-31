@@ -1,32 +1,52 @@
 <!DOCTYPE html>
-<html lang='en'>
-    <head>
-        <meta charset="utf-8"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>{{ title|default('Handicap Calculator') }}</title>
-        <link href="{{ url_for('static',filename='styles.css') }}" rel="stylesheet"/>
-    </head>
-    <body>
-        <header>
-            <h1>
-                {{ title|default('Handicap Calculator') }}
-            </h1>
-            <nav class="site-nav">
-                <a href="{{ url_for('index') }}">Homepage</a>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{{ title|default('Handicap Calculator') }}</title>
+    <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet"/>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="{{ url_for('index') }}">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>
+                    <strong>Handicap Calculator</strong>
+                    <small>Rounds and putting</small>
+                </span>
+            </a>
+            <input class="nav-toggle" type="checkbox" id="nav-toggle"/>
+            <label class="nav-toggle-label" for="nav-toggle" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </label>
+            <nav class="site-nav" aria-label="Main">
+                <a class="{{ 'is-active' if request.endpoint in ['index'] else '' }}" href="{{ url_for('index') }}">Homepage</a>
                 {% if g.user %}
-                    <a href="{{ url_for('enterRound') }}">Enter A Round</a>
-                    <a href="{{ url_for('stats') }}">View Putting Stats</a>
-                    <a href="{{ url_for('roundHistory') }}">View Round History</a>
-                    <a href="{{ url_for('leaderboard') }}">View Leaderboards</a>
+                    <a class="{{ 'is-active' if request.endpoint == 'enterRound' else '' }}" href="{{ url_for('enterRound') }}">Enter A Round</a>
+                    <a class="{{ 'is-active' if request.endpoint == 'stats' else '' }}" href="{{ url_for('stats') }}">View Putting Stats</a>
+                    <a class="{{ 'is-active' if request.endpoint == 'roundHistory' else '' }}" href="{{ url_for('roundHistory') }}">View Round History</a>
+                    <a class="{{ 'is-active' if request.endpoint == 'leaderboard' else '' }}" href="{{ url_for('leaderboard') }}">View Leaderboards</a>
+                    <a class="{{ 'is-active' if request.endpoint == 'updateRounds' else '' }}" href="{{ url_for('updateRounds') }}">Update Saved Rounds</a>
+                    <a class="{{ 'is-active' if request.endpoint == 'deleteRounds' else '' }}" href="{{ url_for('deleteRounds') }}">Delete Saved Rounds</a>
                     <a href="{{ url_for('logout') }}">Log out</a>
                 {% else %}
-                    <a href="{{ url_for('login') }}">Login</a>
-                    <a href="{{ url_for('register') }}">Register</a>
+                    <a class="{{ 'is-active' if request.endpoint == 'login' else '' }}" href="{{ url_for('login') }}">Login</a>
+                    <a class="nav-cta {{ 'is-active' if request.endpoint == 'register' else '' }}" href="{{ url_for('register') }}">Register</a>
                 {% endif %}
             </nav>
-        </header>
-        <main>
-            {%  block main_content  %}{%  endblock  %}
-        </main>
-    </body>
+        </div>
+    </header>
+
+    <main class="page">
+        {% if g.user %}
+            <p class="session-bar">Signed in as <strong>{{ g.user }}</strong></p>
+        {% endif %}
+        {% block main_content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>Track rounds at nine Cork courses. Each score stores a handicap differential.</p>
+    </footer>
+</body>
 </html>

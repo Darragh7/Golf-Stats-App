@@ -35,8 +35,9 @@ def test_user_scoping_for_history_update_delete_and_stats(client):
     )
     history_html = history.get_data(as_text=True)
     assert "Blarney" in history_html
-    assert "Cork" not in history_html
-    assert "90" not in history_html
+    assert "2026-11-01" not in history_html
+    assert ">90<" not in history_html
+    assert ">92<" not in history_html
 
     update_token = _csrf_token(client, "/update")
     client.post(
@@ -176,5 +177,41 @@ def test_csrf_required_on_login(client):
     html = response.get_data(as_text=True)
     assert response.status_code in {200, 400}
     assert "Login" in html
+    assert "CSRF" in html or "csrf" in html.lower()
     home = client.get("/")
     assert b"Log out" not in home.data
+
+
+def test_leaderboard_shows_usernames_and_highlights_current_user(client):
+    create_user("alice")
+    create_user("bob")
+    insert_round("alice", "2026-10-04", "Blarney", 80, 10.2, putting=(33, 40, 88, 66))
+    insert_round("bob", "2026-10-11", "Blarney", 76, 5.6, putting=(30, 50, 93, 72))
+    insert_round("bob", "2026-11-01", "Cork", 92, 20.7, putting=(38, 22, 72, 42))
+    login(client, "alice")
+
+    token = _csrf_token(client, "/leaderboard")
+    response = client.post(
+        "/leaderboard",
+        data={
+            "csrf_token": token,
+            "name": "Blarney",
+            "view_leaderboard": "View Leaderboard:",
+        },
+    )
+    html = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert "Rank" in html
+    assert "Player" in html
+    assert "alice" in html
+    assert "bob" in html
+    assert "80" in html
+    assert "76" in html
+    assert "2026-10-04" in html
+    assert "10.2" in html
+    assert "5.6" in html
+    assert "2026-11-01" not in html
+    assert ">92<" not in html
+    assert "is-you" in html
+    assert "password" not in html.lower()
+    assert "pbkdf2" not in html

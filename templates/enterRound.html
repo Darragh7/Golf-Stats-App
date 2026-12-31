@@ -1,72 +1,80 @@
 {% extends "base.html" %}
 
 {% block main_content %}
-    <H2>Enter a round : </H2>
-    <form action="" method="post" novalidate>
+<section class="card">
+    <h2>Enter a round :</h2>
+    {% if handicap %}
+        <p class="flash flash-success">Handicap: {{ handicap }}</p>
+        <p><a class="returnToStats" href="{{ url_for('stats') }}">View Putting Stats</a></p>
+    {% endif %}
+    <form action="" method="post" class="round-form">
         {{ form.hidden_tag() }}
+        {% for error in form.csrf_token.errors %}
+            <p class="flash flash-error">{{ error }}</p>
+        {% endfor %}
         <div class="radio">
-        <p>
             <h4>{{ form.name.label() }}</h4>
-            {{ form.name() }}
+            <div class="choice-grid">
+                {% for subfield in form.name %}
+                    <label class="choice">
+                        {{ subfield }}
+                        <span>{{ subfield.label.text }}</span>
+                    </label>
+                {% endfor %}
+            </div>
             {% for error in form.name.errors %}
-                {{ error }}
+                <p class="field-error">{{ error }}</p>
             {% endfor %}
-        </p>
-        <p>
-            {{ form.score.label() }}
-            {{ form.score() }}
-            {% for error in form.score.errors %}
-                {{ error }}
-            {% endfor %}
-        </p>
-        <p>
-            {{ form.date.label() }}<br>
-            {{ form.date() }}
-            {% for error in form.date.errors %}
-                {{ error }}
-            {% endfor %}
-        </p>
+            <div class="field">
+                {{ form.score.label() }}
+                {{ form.score() }}
+                {% for error in form.score.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div class="field">
+                {{ form.date.label() }}
+                {{ form.date() }}
+                {% for error in form.date.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
         </div>
         <div class="putting">
-        <h4>Putting</h4>
-        <p>
-            {{ form.puttStat1.label() }}
-            {{ form.puttStat1() }}
-            {% for error in form.puttStat1.errors %}
-                {{ error }}
-            {% endfor %}
-        </p>
-        <p>
-            {{ form.puttStat2.label() }}
-            {{ form.puttStat2() }}
-            {% for error in form.puttStat2.errors %}
-                {{ error }}
-            {% endfor %}
-        </p>
-        <p>
-            {{ form.puttStat3.label() }}
-            {{ form.puttStat3() }}
-            {% for error in form.puttStat3.errors %}
-                {{ error }}
-            {% endfor %}
-        </p>
-        <p>
-            {{ form.puttStat4.label() }}
-            {{ form.puttStat4() }}
-            {% for error in form.puttStat4.errors %}
-                {{ error }}
-            {% endfor %}
-        </p>
-        {{ form.add_round() }}
+            <h4>Putting</h4>
+            <div class="field">
+                {{ form.puttStat1.label() }}
+                {{ form.puttStat1() }}
+                {% for error in form.puttStat1.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div class="field">
+                {{ form.puttStat2.label() }}
+                {{ form.puttStat2() }}
+                {% for error in form.puttStat2.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div class="field">
+                {{ form.puttStat3.label() }}
+                {{ form.puttStat3() }}
+                {% for error in form.puttStat3.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            <div class="field">
+                {{ form.puttStat4.label() }}
+                {{ form.puttStat4() }}
+                {% for error in form.puttStat4.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            {{ form.add_round(class="button") }}
         </div>
     </form>
-
-    {% if handicap %}
-    <h2 class="handicap">Handicap: {{ handicap }}</h2>
-    <a class="returnToStats" href="{{ url_for('stats') }}">View Putting Stats</a>
-    {% endif %}
-    <p class="Home">
+    <p class="Home muted">
         <a href="{{ url_for('index') }}">Back To Homepage </a>
     </p>
-
+</section>
 {% endblock %}

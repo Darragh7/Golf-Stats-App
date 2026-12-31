@@ -273,16 +273,23 @@ def _save_radar_chart(user_stats):
     mav_stats.append(mav_stats[0])
     plotted_user.append(plotted_user[0])
 
-    plt.figure(figsize=(5.5, 4.125))
-    plt.subplot(polar=True)
-    plt.plot(label_placement, mav_stats)
-    plt.plot(label_placement, plotted_user)
-    plt.thetagrids(np.degrees(label_placement[:-1]), labels=categories)
-    plt.legend(labels=["Maverick", "You"], loc=(0.95, 0.8))
+    fig = plt.figure(figsize=(6.2, 5.0), facecolor="#ffffff")
+    ax = fig.add_subplot(111, polar=True)
+    ax.set_facecolor("#f7f5f0")
+    ax.plot(label_placement, mav_stats, color="#1f4d3a", linewidth=2.2, label="Maverick")
+    ax.fill(label_placement, mav_stats, color="#1f4d3a", alpha=0.12)
+    ax.plot(label_placement, plotted_user, color="#b0893e", linewidth=2.2, label="You")
+    ax.fill(label_placement, plotted_user, color="#b0893e", alpha=0.16)
+    ax.set_thetagrids(np.degrees(label_placement[:-1]), labels=categories, fontsize=9, color="#1c2822")
+    ax.set_ylim(0, 110)
+    ax.tick_params(axis="y", labelsize=8, colors="#5c675f")
+    ax.grid(color="#d8d0c2", linewidth=0.8)
+    ax.spines["polar"].set_color("#d8d0c2")
+    ax.legend(loc="upper right", bbox_to_anchor=(1.18, 1.12), frameon=False)
 
     plot_path = os.path.join(app.static_folder, "plot.png")
-    plt.savefig(plot_path, bbox_inches="tight")
-    plt.close()
+    fig.savefig(plot_path, bbox_inches="tight", dpi=140)
+    plt.close(fig)
     return "plot.png"
 
 
@@ -378,10 +385,10 @@ def leaderboard():
         selected_course = form.name.data
         leaderboard = db.execute(
             """
-            SELECT date, score, handicap, name
+            SELECT user_id, date, score, handicap, name
             FROM rounds
             WHERE name = ?
-            ORDER BY score ASC;
+            ORDER BY score ASC, date ASC;
             """,
             (form.name.data,),
         ).fetchall()

@@ -17,7 +17,7 @@ Built as part of a university web development module.
 - **Handicap differential:** each round's differential is calculated as `(score − course rating) × 113 / slope rating`. Course and slope ratings are hard-coded per course.
 - **Round history** (`/round_history`): your rounds (course, date, score, differential) between two dates.
 - **Putting stats chart** (`/stats`): a matplotlib radar chart comparing your average putting stats with a fixed set of reference values (labelled "Maverick").
-- **Course leaderboards** (`/leaderboard`): all recorded rounds on a chosen course, lowest score first.
+- **Course leaderboards** (`/leaderboard`): all recorded rounds on a chosen course, lowest score first, with the player's username, date and differential. Your own rows are highlighted.
 - **Update or delete a round** (`/update`, `/delete`): edit or remove a round by its date. These actions, and the stats query, only touch the logged-in user's rows.
 
 ## Tech stack
@@ -39,7 +39,7 @@ Golf-Stats-App/
 ├── init_db.py                 # Create tables (use --reset to wipe)
 ├── seed_demo.py               # Create the demo user and synthetic sample rounds
 ├── pythonanywhere_wsgi.py     # Sample WSGI file for PythonAnywhere
-├── templates/                 # Original pages, with CSRF tokens and light layout fixes
+├── templates/                 # Original pages and wording, restyled as a card-based UI
 ├── static/                    # styles.css and Mav.png (plot.png is generated at runtime)
 ├── tests/                     # pytest suite
 ├── DEPLOY.md                  # PythonAnywhere steps for the live-demo branch
@@ -92,7 +92,7 @@ source .venv/bin/activate
 pytest
 ```
 
-The suite covers handicap differential maths, user scoping, the stats date filter, CSRF on login, and a smoke test that each main page renders.
+The suite covers handicap differential maths, user scoping, the stats date filter, CSRF on login, leaderboard usernames, and a smoke test that each main page renders.
 
 ## Environment variables
 
@@ -124,7 +124,8 @@ Course and slope ratings live in `handicap.py`, not in the database.
 
 ## Fixes in this branch
 
-- Restored the original templates and static files, then made the layout usable on desktop and mobile
+- Restored the original pages and wording, then restyled them as a modern card-based interface
+- Leaderboards show each player's username and highlight the logged-in user's rows
 - `SECRET_KEY` is read from the environment; debug is off by default
 - Update, delete and stats only read or change the logged-in user's rounds
 - The stats query uses both the start date and the end date

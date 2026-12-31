@@ -1,42 +1,66 @@
 {% extends "base.html" %}
 
 {% block main_content %}
-<H2>Leaderboard : </H2>
-<form action="" method="post" novalidate>
-    {{ form.hidden_tag() }}
-    <p>
-        {{ form.name.label() }}
-        {{ form.name() }}
-        {% for error in form.name.errors %}
-        {{ error }}
+<section class="card">
+    <h2>Leaderboard :</h2>
+    <form action="" method="post" class="stack-form">
+        {{ form.hidden_tag() }}
+        {% for error in form.csrf_token.errors %}
+            <p class="flash flash-error">{{ error }}</p>
         {% endfor %}
-    </p>
-    {{ form.view_leaderboard() }}
-</form>
+        <fieldset class="field">
+            <legend>{{ form.name.label.text }}</legend>
+            <div class="choice-grid">
+                {% for subfield in form.name %}
+                    <label class="choice">
+                        {{ subfield }}
+                        <span>{{ subfield.label.text }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+            {% for error in form.name.errors %}
+                <p class="field-error">{{ error }}</p>
+            {% endfor %}
+        </fieldset>
+        {{ form.view_leaderboard(class="button") }}
+    </form>
+</section>
 
-{% if leaderboard %}
-<br>
-<div class="table-wrap">
-<table>
-    <tr>
-        <th>Name</th>
-        <th>Date</th>
-        <th>Handicap</th>
-        <th>Score</th>
-    </tr>
-    {% for row in leaderboard %}
-    <tr>
-        <td>{{ row.name }}</td>
-        <td>{{ row.date }}</td>
-        <td>{{ row.handicap }}</td>
-        <td>{{ row.score }}</td>
-    </tr>
-    {% endfor %}
-</table>
-</div>
+{% if selected_course %}
+<section class="card">
+    <h2>{{ selected_course }}</h2>
+    {% if leaderboard %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Score</th>
+                        <th>Date</th>
+                        <th>Differential</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in leaderboard %}
+                    <tr class="{{ 'is-you' if row.user_id == g.user else '' }}">
+                        <td>{{ loop.index }}</td>
+                        <td>{{ row.user_id }}{% if row.user_id == g.user %} <span class="you-tag">You</span>{% endif %}</td>
+                        <td>{{ row.score }}</td>
+                        <td>{{ row.date }}</td>
+                        <td>{{ row.handicap }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty">No rounds recorded on this course yet.</p>
+    {% endif %}
+</section>
 {% endif %}
-<p class="Home">
+
+<p class="Home muted">
     <a href="{{ url_for('index') }}">Back To Homepage </a>
 </p>
-
 {% endblock %}
